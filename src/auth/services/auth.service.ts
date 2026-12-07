@@ -5,6 +5,9 @@ import {ObjectId} from "mongodb";
 import {v4 as uuidv4} from 'uuid'
 import {add} from "date-fns/add";
 import {emailManager} from "../../managers/email.manager";
+import {usersQueryRepository} from "../../users/repositories/users.query.repository";
+import {emailAdapter} from "../adapters/email.adapter";
+import {emailExamples} from "../../helpers/emailExamples";
 
 export const authService = {
     async loginOrEmail({loginOrEmail, password}: InputLoginType): Promise<string | null> {
@@ -73,5 +76,20 @@ export const authService = {
     },
     async checkTokenInBlackList(refreshToken: string) {
         return await usersRepository.checkTokenInBlackList(refreshToken)
+    },
+    async newPassword(newPassword: string, recoveryCode: string) {
+
+        const user = await usersQueryRepository.findUserByRecoveryCode(recoveryCode)
+        if (!user) {
+            return false
+        }
+        const salt = await bcrypt.genSalt(10);
+        const passwordHash = await bcrypt.hash(newPassword, salt)
+        return await usersRepository.newPassword(user._id, passwordHash)
+    },
+    async recoveryCode(userId: ObjectId, email: string) {
+        const codeRecovrey = uuidv4()
+        await usersRepository.addRecoveryCode(userId, codeRecovrey)
+        await emailAdapter.sendEmail(email, 'recovery', 'recovery text message', emailExamples.passwordRecoveryEmail(codeRecovrey))
     }
 }

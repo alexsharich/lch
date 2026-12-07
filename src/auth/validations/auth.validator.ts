@@ -21,6 +21,10 @@ export const isCreatedUserValidator = async (req: Request<any, any, InputUserTyp
     }
     next()
 }
+export const newPasswordValidator = body('newPassword').trim().notEmpty().isString().isLength({
+    min: 6,
+    max: 20
+}).withMessage('more then 20 or 5')
 
 export const registrationValidator = [
     loginValidator,

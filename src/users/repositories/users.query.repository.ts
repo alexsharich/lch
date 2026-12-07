@@ -73,5 +73,8 @@ export const usersQueryRepository = {
             console.log('User repository, find user / find user ', e)
             return null
         }
+    },
+    async findUserByRecoveryCode(passwordRecovery: string) {
+        return await usersCollection.findOne({passwordRecovery})
     }
 }

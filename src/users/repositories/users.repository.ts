@@ -55,5 +55,15 @@ export const usersRepository = {
     },
     async checkTokenInBlackList(refreshToken: string) {
         return await blackListCollection.findOne({token: refreshToken})
+    },
+    async newPassword(id: ObjectId, newPassword: string) {
+        const result = await usersCollection.updateOne({_id:id}, {$set: {'accountData.passwordHash': newPassword}})
+        return result.modifiedCount === 1
+    },
+    async addRecoveryCode(userId: ObjectId, code: string) {
+        const result = await usersCollection.updateOne({_id: userId}, {$set: {passwordRecovery: code}})
+        const user = await usersCollection.findOne({_id: userId})
+        console.log("USER : ", user)
+        return result.modifiedCount === 1
     }
 }

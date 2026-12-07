@@ -7,7 +7,7 @@ import {
     authValidator,
     emailCodeResendingValidator,
     isCreatedUserValidator,
-    meValidator,
+    meValidator, newPasswordValidator,
     registrationValidator
 } from "../validations/auth.validator";
 import {registrationHandler} from "../controllers/registration.controller";
@@ -17,6 +17,10 @@ import {emailValidator} from "../../users/validations/userValidator";
 import {logoutHandler} from "../controllers/logout.controller";
 import {refreshTokenHandler} from "../controllers/refresh.controller";
 import {authRefreshMiddleware} from "../../global-middleware/auth_refresh.middleware";
+import {newPasswordHandler} from "../controllers/new.password.controller";
+import {inputCheckErrorsMiddleware} from "../../global-middleware/inputCheckErrorsMiddleware";
+import {apiRequestMiddleware} from "../../devices/middlewares/devices.middleware";
+import {passwordRecoveryHandler} from "../controllers/password.recovery.controller";
 
 export const authRouter = Router({});
 authRouter
@@ -27,3 +31,7 @@ authRouter
     .post(AUTH_ROUTES.REGISTRATION, registrationValidator, isCreatedUserValidator, registrationHandler)
     .post(AUTH_ROUTES.REGISTRATION_EMAIL_RESENDING, emailValidator, resendingEmailHandler)
     .get(AUTH_ROUTES.ME, ...meValidator, authMiddleware, meHandler)
+
+
+authRouter.post('/password-recovery', emailValidator, inputCheckErrorsMiddleware, apiRequestMiddleware, passwordRecoveryHandler)
+authRouter.post('/new-password', newPasswordValidator, inputCheckErrorsMiddleware, apiRequestMiddleware, newPasswordHandler)

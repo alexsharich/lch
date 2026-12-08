@@ -4,6 +4,7 @@ import {UserAccountDBType} from "../types/user.types";
 import {PaginationQueriesUsersType} from "../../helpers/pagination-values";
 import {OutputUserType} from "../../input-output-types/user-types";
 import {usersCollection} from "../../db/mongo.db";
+import {injectable} from "inversify";
 
 const mapToOutputUser = (user: WithId<UserAccountDBType>): OutputUserType => {
     return {
@@ -18,7 +19,8 @@ interface UserFilter {
     $or?: Array<{ [key: string]: any }>
 }
 
-export const usersQueryRepository = {
+@injectable()
+export class UsersQueryRepository {
     async allUsers(query: PaginationQueriesUsersType) {
         try {
             const pageNumber = query.pageNumber
@@ -62,7 +64,8 @@ export const usersQueryRepository = {
             console.log('blogs query repo / get blogs : ', e)
             throw new Error('Blogs not found')
         }
-    },
+    }
+
     async findUser(id: string): Promise<OutputUserType | null> {
         try {
             const userId = new ObjectId(id)
@@ -73,7 +76,8 @@ export const usersQueryRepository = {
             console.log('User repository, find user / find user ', e)
             return null
         }
-    },
+    }
+
     async findUserByRecoveryCode(passwordRecovery: string) {
         return await usersCollection.findOne({passwordRecovery})
     }

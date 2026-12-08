@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {authService} from "../services/auth.service";
@@ -17,4 +18,4 @@ export const newPasswordHandler = async (req: Request<{}, {}, {
         return
     }
     res.sendStatus(HttpStatus.NoContent)
-}
+}*/

@@ -1,3 +1,4 @@
+/*
 import {authService} from "../services/auth.service";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {Request,Response} from "express"
@@ -9,4 +10,4 @@ export const resendingEmailHandler = async (req: Request, res: Response) => {
         return
     }
     res.status(HttpStatus.NoContent).send()
-}
+}*/

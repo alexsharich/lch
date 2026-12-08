@@ -1,3 +1,4 @@
+/*
 import {Response, Request} from "express";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {authService} from "../services/auth.service";
@@ -37,4 +38,4 @@ export const loginHandler = async (req: Request<{}, {}, InputLoginType>, res: Re
     })
     res.status(HttpStatus.Ok).json({accessToken})
     return
-}
+}*/

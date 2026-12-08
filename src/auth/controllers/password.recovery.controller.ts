@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {usersRepository} from "../../users/repositories/users.repository";
 import {authService} from "../services/auth.service";
@@ -9,4 +10,4 @@ export const passwordRecoveryHandler = async (req: Request<{}, {}, { email: stri
         await authService.recoveryCode(user._id, req.body.email)
     }
     res.sendStatus(HttpStatus.NoContent)
-}
+}*/

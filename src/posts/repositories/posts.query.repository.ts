@@ -5,6 +5,7 @@ import {PaginationQueriesType} from "../../helpers/pagination-values";
 import {SortMongoType} from "../../blogs/repositories/blogs.repository";
 import {OutputPostType} from "../../input-output-types/post-types";
 import {OutputBlogType} from "../../input-output-types/blog-types";
+import {injectable} from "inversify";
 
 export const mapToOutputPost = (post: WithId<PostDBType>): OutputPostType => {
     return {
@@ -26,7 +27,8 @@ export type MapToOutputWithPagination = {
     "items": Array<OutputPostType> | Array<OutputBlogType>
 }
 
-export const postsQueryRepository = {
+@injectable()
+export class PostsQueryRepository {
     async getPostsForSelectedBlog({blogId, query}: { blogId: string, query: PaginationQueriesType }): Promise<any> {
 
         try {
@@ -38,7 +40,7 @@ export const postsQueryRepository = {
             let filter = {blogId: blogId}
 
             const sortFilter: SortMongoType = {[sortBy]: sortDirection} as SortMongoType
-            const posts= await postsCollection
+            const posts = await postsCollection
                 .find(filter).sort(sortFilter)
                 .skip((pageNumber - 1) * pageSize)
                 .limit(pageSize)
@@ -51,16 +53,16 @@ export const postsQueryRepository = {
                 page: query.pageNumber,
                 pageSize: query.pageSize,
                 totalCount: totalCount,
-                items: posts.map((post: WithId<PostDBType>)=>mapToOutputPost(post))
+                items: posts.map((post: WithId<PostDBType>) => mapToOutputPost(post))
             }
 
         } catch (e) {
             console.log('Get posts for selected blog Error')
             return null
         }
-    },
+    }
 
-    async allPosts(query: PaginationQueriesType ): Promise<any> {
+    async allPosts(query: PaginationQueriesType): Promise<any> {
         try {
             const pageNumber = query.pageNumber
             const pageSize = query.pageSize
@@ -87,14 +89,14 @@ export const postsQueryRepository = {
                 page: query.pageNumber,
                 pageSize: query.pageSize,
                 totalCount: totalCount,
-                items: posts.map((post: WithId<PostDBType>)=>mapToOutputPost(post))
+                items: posts.map((post: WithId<PostDBType>) => mapToOutputPost(post))
             }
         } catch (e) {
 
             console.log('Get posts for selected blog Error')
             return null
         }
-    },
+    }
 
     async findPost(id: string): Promise<PostDBType | null> {
 
@@ -106,6 +108,6 @@ export const postsQueryRepository = {
         } catch (e) {
             return null
         }
-    },
+    }
 
 }

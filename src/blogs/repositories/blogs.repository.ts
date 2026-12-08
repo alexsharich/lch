@@ -4,6 +4,7 @@ import {OutputBlogType} from "../../input-output-types/blog-types";
 import {InputBlogType} from "../dto/blogs.input.dto";
 import {PaginationQueriesType} from "../../helpers/pagination-values";
 import {blogsCollection} from "../../db/mongo.db";
+import {injectable} from "inversify";
 
 export type SortMongoType = {
     [key: string]: 1 | -1
@@ -20,7 +21,8 @@ export const mapToOutputBlog = (blog: WithId<BlogDBType>): OutputBlogType => {
     }
 }
 
-export const blogsRepository = {
+@injectable()
+export class BlogsRepository  {
     async allBlogs(query: PaginationQueriesType) {
         try {
             const pageNumber = query.pageNumber
@@ -52,7 +54,7 @@ export const blogsRepository = {
             console.log('blogs query repo / get blogs : ', e)
             throw new Error('Blogs not found')
         }
-    },
+    }
     async createBlog(newBlog: BlogType) {
         try {
             const createdBlog = await blogsCollection.insertOne(newBlog)
@@ -62,7 +64,7 @@ export const blogsRepository = {
             console.log('Create blog error : ', e)
             return null
         }
-    },
+    }
     async findBlog(id: string) {
         try {
             const blogId = new ObjectId(id)
@@ -73,7 +75,7 @@ export const blogsRepository = {
             console.log('Blog repository, find blog / find blog ', e)
             return null
         }
-    },
+    }
     async updateBlog({params, body}: { params: string, body: InputBlogType }) {
         try {
             const blogId = new ObjectId(params)
@@ -92,7 +94,7 @@ export const blogsRepository = {
         } catch (e) {
             return null
         }
-    },
+    }
     async deleteBlog(id: string) {
         try {
             const blogId = new ObjectId(id)

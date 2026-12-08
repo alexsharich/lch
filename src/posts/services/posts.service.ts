@@ -1,11 +1,17 @@
 import {PostDBType, PostType} from "../types/post.types";
-import {postsRepository} from "../repositories/posts.repository";
+import {PostsRepository} from "../repositories/posts.repository";
 import {InputPostType} from "../dto/posts.input.dto";
-import {blogsRepository} from "../../blogs/repositories/blogs.repository";
+import {BlogsRepository} from "../../blogs/repositories/blogs.repository";
+import {injectable} from "inversify";
 
-export const postsService = {
+@injectable()
+export class PostsService  {
+    constructor(@inject(PostsRepository) private postsRepository: PostsRepository,
+                @inject(BlogsRepository) private blogsRepository: BlogsRepository) {
+
+    }
     async createPost(body: InputPostType): Promise<string | null> {
-        const existBlog = await blogsRepository.findBlog(body.blogId)
+        const existBlog = await this.blogsRepository.findBlog(body.blogId)
         if (existBlog) {
             const newPost: PostType = {
                 title: body.title,
@@ -15,18 +21,18 @@ export const postsService = {
                 blogName: existBlog.name,
                 createdAt: (new Date().toISOString())
             }
-            return await postsRepository.createPost(newPost)
+            return await this.postsRepository.createPost(newPost)
         } else {
             return null
         }
-    },
+    }
     async deletePost(id: string): Promise<boolean> {
-        return await postsRepository.deletePost(id)
-    },
+        return await this.postsRepository.deletePost(id)
+    }
     async updatePost({params, body}: { params: string, body: InputPostType }): Promise<boolean | null> {
-        return await postsRepository.updatePost({params, body})
-    },
+        return await this.postsRepository.updatePost({params, body})
+    }
     async findPost(id: string): Promise<PostDBType | null> {
-        return postsRepository.findPost(id)
+        return this.postsRepository.findPost(id)
     }
 }

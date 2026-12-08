@@ -1,22 +1,24 @@
 import {ObjectId} from "mongodb";
 import {Device} from "../types/deviceDBType";
 import {devicesCollection} from "../../db/mongo.db";
+import {injectable} from "inversify";
 
-export const devicesRepository = {
+@injectable()
+export class DevicesRepository  {
     async createDevice(_id: ObjectId, device: Device) {
         const deviceId = await devicesCollection.insertOne({_id, ...device})
         console.log('_ID :', String(_id), deviceId)
         return deviceId.insertedId.toHexString()
-    },
+    }
     async deleteDevice(deviceId: string) {
         const objDeviceId = new ObjectId(deviceId)
         const result = await devicesCollection.deleteOne({_id: objDeviceId})
         return result.deletedCount === 1
-    },
+    }
     async deleteDevices(userId: string, deviceId: string) {
         const result = await devicesCollection.deleteMany({userId, _id: {$ne: new ObjectId(deviceId)}})
         return result.deletedCount >= 1
-    },
+    }
     async updateDevice(deviceId: ObjectId, expAt: string, createdAt: string) {
         const result = await devicesCollection.updateOne({_id: deviceId}, {
             $set: {
@@ -24,8 +26,8 @@ export const devicesRepository = {
             }
         })
         return result.matchedCount === 1
-    },
+    }
     async getDeviceById(deviceId: string) {
         return devicesCollection.findOne({_id: new ObjectId(deviceId)})
-    },
+    }
 }

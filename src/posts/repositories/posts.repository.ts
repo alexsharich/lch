@@ -5,6 +5,7 @@ import {ObjectId, WithId} from "mongodb";
 import {OutputPostType} from "../../input-output-types/post-types";
 import {PaginationQueriesType} from "../../helpers/pagination-values";
 import {blogsCollection, postsCollection} from "../../db/mongo.db";
+import {injectable} from "inversify";
 
 export const mapToOutputPost = (post: WithId<PostDBType>): OutputPostType => {
     return {
@@ -18,7 +19,8 @@ export const mapToOutputPost = (post: WithId<PostDBType>): OutputPostType => {
     }
 }
 
-export const postsRepository = {
+@injectable()
+export class PostsRepository  {
     async allPosts(query: PaginationQueriesType) {
         try {
             const pageNumber = query.pageNumber
@@ -53,7 +55,7 @@ export const postsRepository = {
             console.log('Get posts for selected blog Error')
             return null
         }
-    },
+    }
     async createPost(body: InputPostType): Promise<string | null> {
         const existBlog = await blogsRepository.findBlog(body.blogId)
         if (!existBlog) {
@@ -76,7 +78,7 @@ export const postsRepository = {
             return null
         }
 
-    },
+    }
     async findPost(id: string) {
         try {
             const postId = new ObjectId(id)
@@ -86,7 +88,7 @@ export const postsRepository = {
         } catch (e) {
             return null
         }
-    },
+    }
     async updatePost({params, body}: { params: string, body: InputPostType }): Promise<any> {
         try {
             const postId = new ObjectId(params)
@@ -102,7 +104,7 @@ export const postsRepository = {
         } catch (e) {
             return null
         }
-    },
+    }
     async deletePost(id: string): Promise<boolean> {
         try {
             const postId = new ObjectId(id)
@@ -112,7 +114,7 @@ export const postsRepository = {
         } catch (e) {
             return false
         }
-    },
+    }
     async getPostsForSelectedBlog({blogId, query}: { blogId: string, query: PaginationQueriesType }){
         try {
             const pageNumber = query.pageNumber

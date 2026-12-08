@@ -1,3 +1,4 @@
+/*
 import {Request,Response} from "express";
 import {authService} from "../services/auth.service";
 import {HttpStatus} from "../../core/types/http-statuses";
@@ -10,4 +11,4 @@ export const registrationHandler
     }else {
         res.status(HttpStatus.BadRequest).send( { errorsMessages: [{ message: "Email error", field: "email" }] })
     }
-}
+}*/

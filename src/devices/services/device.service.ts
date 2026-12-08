@@ -1,23 +1,28 @@
 import {ObjectId} from "mongodb";
 import {Device} from "../types/deviceDBType";
-import {devicesRepository} from "../repositories/devices.repositories";
+import {DevicesRepository} from "../repositories/devices.repositories";
 import {devicesCollection} from "../../db/mongo.db";
-import {queryDevicesRepository} from "../repositories/devices.query.repositories";
+import {QueryDevicesRepository} from "../repositories/devices.query.repositories";
+import {inject, injectable} from "inversify";
 
 enum STATUS_CODE_DEVICES {
     NO_CONTENT = 204,
     NOT_FOUND = 404,
     FORBIDDEN = 403
 }
+@injectable()
+export class DevicesService  {
+    constructor(@inject(DevicesRepository) private devicesRepository: DevicesRepository,
+                @inject(QueryDevicesRepository) private queryDevicesRepository: QueryDevicesRepository) {
 
-export const devicesService = {
+    }
     async saveDevice(_id: ObjectId, ip: string, deviceName: string, createdAt: string, userId: string, expAt: string) {
         const device = new Device(ip, deviceName, createdAt, userId, expAt)
-        await devicesRepository.createDevice(_id, device)
+        await this.devicesRepository.createDevice(_id, device)
         return
-    },
+    }
     async deleteDeviceById(deviceId: string, userId: string): Promise<STATUS_CODE_DEVICES> {
-        const device = await devicesRepository.getDeviceById(deviceId)
+        const device = await this.devicesRepository.getDeviceById(deviceId)
         if (!device) {
             return STATUS_CODE_DEVICES.NOT_FOUND
         }
@@ -26,15 +31,15 @@ export const devicesService = {
         }
         await devicesCollection.deleteOne({_id: new ObjectId(deviceId)})
         return STATUS_CODE_DEVICES.NO_CONTENT
-    },
+    }
     async deleteDevices(deviceId: string, userId: string): Promise<boolean> {
-        const result = await devicesRepository.deleteDevices(userId, deviceId)
+        const result = await this.devicesRepository.deleteDevices(userId, deviceId)
         return result
-    },
+    }
     async updateDevice(deviceId: ObjectId, expAt: string, createdAt: string) {
-        await devicesRepository.updateDevice(deviceId, expAt, createdAt)
-    },
+        await this.devicesRepository.updateDevice(deviceId, expAt, createdAt)
+    }
     async getDevices(userId: string) {
-        return await queryDevicesRepository.getDevices(userId)
+        return await this.queryDevicesRepository.getDevices(userId)
     }
 }

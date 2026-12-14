@@ -1,3 +1,4 @@
+/*
 import {HttpStatus} from "../../core/types/http-statuses";
 import {Request,Response} from "express";
 import {InputUserType} from "../dto/users.input.type";
@@ -22,4 +23,4 @@ export const createUserHandler = async(req:Request<{},{},InputUserType>,res:Resp
     }
 
     res.sendStatus(HttpStatus.NoContent)
-}
+}*/

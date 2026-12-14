@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {commentsQueryRepository} from "../repositories/comments.query.repository";
 import {HttpStatus} from "../../core/types/http-statuses";
@@ -10,4 +11,4 @@ export const getCommentHandler = async (req: Request<{ id: string }>, res: Respo
         return
     }
     res.status(HttpStatus.Ok).send(comment)
-}
+}*/

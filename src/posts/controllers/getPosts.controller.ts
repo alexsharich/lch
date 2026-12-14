@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {postsRepository} from "../repositories/posts.repository";
 import {paginationQueries, PaginationQueriesType} from "../../helpers/pagination-values";
@@ -9,4 +10,4 @@ export async function getPostsHandler(req: Request<{},{},{},PaginationQueriesTyp
     if (posts) {
         res.sendStatus(HttpStatus.Ok).json(posts)
     }
-}
+}*/

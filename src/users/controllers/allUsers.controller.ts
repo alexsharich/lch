@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {usersQueryRepository} from "../repositories/users.query.repository";
@@ -8,4 +9,4 @@ export const allUsersHandler = async (req: Request<{}, {}, {}, PaginationQueries
 
     const users = await usersQueryRepository.allUsers(sortFilter)
     res.status(HttpStatus.Ok).json(users)
-}
+}*/

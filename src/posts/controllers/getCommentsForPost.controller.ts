@@ -1,3 +1,4 @@
+/*
 import {Request,Response} from 'express'
 import {paginationQueriesComment, PaginationQueriesCommentType} from "../../helpers/pagination-values";
 import {commentsQueryRepository} from "../../comments/repositories/comments.query.repository";
@@ -17,4 +18,4 @@ export const getCommentsForPostHandler =async (req: Request<{id:string}, {},{}, 
         res.status(HttpStatus.Ok).json(posts)
         return
     }
-}
+}*/

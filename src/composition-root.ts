@@ -16,6 +16,13 @@ import {DevicesService} from "./devices/services/device.service";
 import {DevicesRepository} from "./devices/repositories/devices.repositories";
 import {QueryDevicesRepository} from "./devices/repositories/devices.query.repositories";
 import {Container} from "inversify";
+import {DeviceController} from "./devices/controllers/deviceController";
+import {PostsController} from "./posts/controllers/posts.controller";
+import {UsersController} from "./users/controllers/users.cotroller";
+import {CommentsController} from "./comments/controllers/comments.controller";
+import {CommentsQueryRepository} from "./comments/repositories/comments.query.repository";
+import {CommentsRepository} from "./comments/repositories/comments.repository";
+import {CommentsService} from "./comments/services/comments.service";
 
 export const container = new Container()
 container.bind(JwtService).to(JwtService)

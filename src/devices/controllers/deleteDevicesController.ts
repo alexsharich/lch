@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {devicesService} from "../services/device.service";
@@ -11,4 +12,4 @@ export const deleteDevicesController = async (req: Request, res: Response) => {
         return
     }
     res.sendStatus(HttpStatus.NoContent)
-}
+}*/

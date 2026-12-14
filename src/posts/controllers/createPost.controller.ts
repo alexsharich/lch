@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {blogsRepository} from "../../blogs/repositories/blogs.repository";
 import {HttpStatus} from "../../core/types/http-statuses";
@@ -14,4 +15,4 @@ export async function createPostHandler(req: Request<any, any, InputPostType>, r
         return res.sendStatus(HttpStatus.BadRequest)
     }
     res.sendStatus(HttpStatus.Created).send(post)
-}
+}*/

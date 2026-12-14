@@ -1,3 +1,4 @@
+/*
 import {Request,Response} from "express";
 import {paginationQueries, PaginationQueriesType} from "../../helpers/pagination-values";
 import {blogsRepository} from "../repositories/blogs.repository";
@@ -21,4 +22,4 @@ export async function getPostsForSelectedBlogHandler(req:Request<{id:string},{},
         return
     }
     res.sendStatus(HttpStatus.Ok).send(posts)
-}
+}*/

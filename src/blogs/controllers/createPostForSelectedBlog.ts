@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {InputPostForBlogType} from "../../input-output-types/post-types";
 import {blogsService} from "../services/blogs.service";
@@ -19,4 +20,4 @@ export async function createPostForSelectedBlogHandler(req: Request<{
         return
     }
     res.sendStatus(HttpStatus.Created).send(newPost)
-}
+}*/

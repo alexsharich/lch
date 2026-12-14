@@ -4,7 +4,7 @@ import {HttpStatus} from "../../core/types/http-statuses";
 import {ObjectId} from "mongodb";
 import {UAParser} from "ua-parser-js";
 import {daysToMs} from "../../managers/daysToMs";
-import {injectable, inject} from "inversify";
+import {injectable} from "inversify";
 import "reflect-metadata"
 import {JwtService} from "../../application/jwtService";
 import {DevicesService} from "../../devices/services/device.service";
@@ -163,7 +163,7 @@ export class AuthController {
         }
     }
 
-    async registrationEmailResending(req: Request, res: Response) {
+    async resendRegistrationCode(req: Request, res: Response) {
         const user = await this.authService.resendingEmail(req.body.email)
         if (!user) {
             res.status(HttpStatus.BadRequest).send({errorsMessages: [{message: '123123', field: "email"}]})

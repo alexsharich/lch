@@ -23,6 +23,7 @@ import {CommentsController} from "./comments/controllers/comments.controller";
 import {CommentsQueryRepository} from "./comments/repositories/comments.query.repository";
 import {CommentsRepository} from "./comments/repositories/comments.repository";
 import {CommentsService} from "./comments/services/comments.service";
+import {BusinessService} from "./domain/business.service";
 
 export const container = new Container()
 container.bind(JwtService).to(JwtService)

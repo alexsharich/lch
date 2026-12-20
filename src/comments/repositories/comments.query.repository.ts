@@ -1,8 +1,8 @@
 import {commentsCollection} from "../../db/collections";
 import {ObjectId, WithId} from "mongodb";
 import {PaginationQueriesCommentType} from "../../helpers/pagination-values";
-import {SortMongoType} from "../../blogs/repositories/blogs.repository";
 import {CommentDBType} from "../types/comments.type";
+import {SortMongoType} from "../../blogs/repositories/blogs.query.repository";
 
 export const mapToOutputComment = (comment: WithId<CommentDBType>): any => {
     return {
@@ -18,7 +18,7 @@ export const mapToOutputComment = (comment: WithId<CommentDBType>): any => {
 
 
 
-export const commentsQueryRepository = {
+export class CommentsQueryRepository {
     async findComment(id: string) {
 
         try {
@@ -29,8 +29,9 @@ export const commentsQueryRepository = {
         } catch (e) {
             return null
         }
-    },
-    async getComments (query:PaginationQueriesCommentType,postId:any){
+    }
+
+    async getComments(query: PaginationQueriesCommentType, postId: string) {
         try {
             const pageNumber = +query.pageNumber
             const pageSize = +query.pageSize
@@ -52,7 +53,7 @@ export const commentsQueryRepository = {
                 page: query.pageNumber,
                 pageSize: query.pageSize,
                 totalCount: totalCount,
-                items:comments.map(comment=>mapToOutputComment(comment))
+                items: comments.map(comment => mapToOutputComment(comment))
             }
         } catch (e) {
 

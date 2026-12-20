@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {blogsRepository} from "../repositories/blogs.repository";
 import {HttpStatus} from "../../core/types/http-statuses";
@@ -9,4 +10,4 @@ export async function getBlogsHandler(req: Request<{}, {}, {}, PaginationQueries
     if (blogs) {
         res.sendStatus(HttpStatus.Ok).send(blogs)
     }
-}
+}*/

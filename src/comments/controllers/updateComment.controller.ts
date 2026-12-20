@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {InputCommentType} from "../../input-output-types/comment-types";
 import {commentsService} from "../services/comments.service";
@@ -20,4 +21,4 @@ export const updateCommentHandler = async (req: Request<{
         return
     }
     res.sendStatus(HttpStatus.NoContent)
-}
+}*/

@@ -1,8 +1,10 @@
 import {commentsCollection} from "../../db/collections";
 import {ObjectId} from "mongodb";
 import {CommentType} from "../types/comments.type";
+import {injectable} from "inversify";
 
-export const commentsRepository = {
+@injectable()
+export class CommentsRepository {
     async findById(id: string) {
         try {
             const commentId = new ObjectId(id)
@@ -14,7 +16,7 @@ export const commentsRepository = {
         } catch (error) {
             return null
         }
-    },
+    }
 
     async deleteComment(id: string) {
         try {
@@ -25,14 +27,16 @@ export const commentsRepository = {
         } catch (e) {
             return false
         }
-    },
+    }
+
     async deleteAllComments() {
         try {
             await commentsCollection.deleteMany({})
         } catch (e) {
             throw new Error('Delete... Something wrong')
         }
-    },
+    }
+
     async createComment(newComment: CommentType): Promise<any> {
         try {
             const createdComment = await commentsCollection.insertOne(newComment)
@@ -42,8 +46,9 @@ export const commentsRepository = {
             console.log('Create blog error : ', error)
             return null
         }
-    },
-    async updateComment(commentId:any,content:string): Promise<any> {
+    }
+
+    async updateComment(commentId: string, content: string): Promise<any> {
         try {
             const id = new ObjectId(commentId)
             const result = await commentsCollection.updateOne({_id: id}, {
@@ -51,10 +56,10 @@ export const commentsRepository = {
                     content: content,
                 }
             })
-            if (result.matchedCount === 1) return await commentsCollection.findOne({_id: commentId})
+            if (result.matchedCount === 1) return await commentsCollection.findOne({_id: id})
             return null
         } catch (e) {
             return null
         }
-    },
+    }
 }

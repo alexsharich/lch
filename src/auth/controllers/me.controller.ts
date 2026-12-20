@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {usersQueryRepository} from "../../users/repositories/users.query.repository";
@@ -28,4 +29,4 @@ export const meHandler = async (req: Request, res: Response) => {
         console.error("Me handler error:", error);
         res.sendStatus(HttpStatus.InternalServerError);
     }
-}
+}*/

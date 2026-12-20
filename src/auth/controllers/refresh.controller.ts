@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {authService} from "../services/auth.service";
 import {jwtService} from "../../application/jwtService";
@@ -20,4 +21,4 @@ export const refreshTokenHandler = async (req: Request, res: Response) => {
         secure: true
     })
     res.status(HttpStatus.Ok).json({accessToken})
-}
+}*/

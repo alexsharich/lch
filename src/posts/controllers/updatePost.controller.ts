@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {postsService} from "../services/posts.service";
@@ -15,4 +16,4 @@ export async function updatePostHandler(req: Request<{ id: string }, any, InputP
         return res.sendStatus(HttpStatus.NotFound)
     }
     res.sendStatus(HttpStatus.NoContent)
-}
+}*/

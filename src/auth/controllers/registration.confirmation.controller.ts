@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {authService} from "../services/auth.service";
 import {HttpStatus} from "../../core/types/http-statuses";
@@ -17,4 +18,4 @@ export const registrationConfirmationHandler = async (req: Request, res: Respons
     } else {
         res.status(HttpStatus.NoContent).send()
     }
-}
+}*/

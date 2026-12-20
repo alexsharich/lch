@@ -1,3 +1,4 @@
+/*
 import {postsQueryRepository} from "../repositories/posts.query.repository";
 import {usersQueryRepository} from "../../users/repositories/users.query.repository";
 import {commentsService} from "../../comments/services/comments.service";
@@ -30,4 +31,4 @@ export const createCommentForPostHandler = async (req: Request<{
             }
         }
     }
-}
+}*/

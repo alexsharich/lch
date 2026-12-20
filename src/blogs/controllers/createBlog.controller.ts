@@ -1,3 +1,4 @@
+/*
 import {Request, Response} from "express";
 import {InputBlogType} from "../dto/blogs.input.dto";
 import {HttpStatus} from "../../core/types/http-statuses";
@@ -10,4 +11,4 @@ export async function createBlogHandler(req: Request<{}, {}, InputBlogType>, res
         return
     }
     res.status(HttpStatus.Created).send(blog)
-}
+}*/

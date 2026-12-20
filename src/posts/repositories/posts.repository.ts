@@ -1,7 +1,7 @@
 import {PostType} from "../types/post.types";
 import {ObjectId} from "mongodb";
-import {postsCollection} from "../../db/mongo.db";
 import {injectable} from "inversify";
+import {PostModel} from "../../input-output-types/post-types";
 
 @injectable()
 export class PostsRepository {
@@ -9,27 +9,30 @@ export class PostsRepository {
 
     async deletePost(id: string) {
         const postId = new ObjectId(id)
-        const result = await postsCollection.deleteOne({_id: postId})
+        const result = await PostModel.deleteOne(postId)
         if (result.deletedCount === 1) return true
         return false
     }
 
     async createPost(newPost: PostType): Promise<string> {
-        const createdPost = await postsCollection.insertOne(newPost)
-        return createdPost.insertedId.toHexString()
+        const createdPost = await PostModel.insertOne(newPost)
+        await createdPost.save()
+        return createdPost._id.toHexString()
     }
 
     async updatePost({params, body}: any): Promise<any> {
         const postId = new ObjectId(params)
-        const result = await postsCollection.updateOne({_id: postId}, {
-            $set: {
-                title: body.title,
-                content: body.content,
-                shortDescription: body.shortDescription,
-                blogId: body.blogId
-            }
-        })
-        if (result.matchedCount === 1) return await postsCollection.findOne({_id: postId})
-        return null
+        const post = await PostModel.findOne(postId)
+        if (!post) {
+            return false
+        }
+
+        post.title = body.title
+        post.content = body.content
+        post.shortDescription = body.shortDescription
+        post.blogId = body.blogId
+        await post.save()
+
+        await PostModel.findById(postId).exec()
     }
 }

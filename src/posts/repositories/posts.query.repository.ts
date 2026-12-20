@@ -1,9 +1,8 @@
-import {blogsCollection, postsCollection} from "../../db/mongo.db";
 import {ObjectId, WithId} from "mongodb";
 import {PostDBType} from "../types/post.types";
 import {PaginationQueriesType} from "../../helpers/pagination-values";
-import {OutputPostType} from "../../input-output-types/post-types";
-import {OutputBlogType} from "../../input-output-types/blog-types";
+import {OutputPostType, PostModel} from "../../input-output-types/post-types";
+import {BlogModel, OutputBlogType} from "../../input-output-types/blog-types";
 import {injectable} from "inversify";
 import {SortMongoType} from "../../blogs/repositories/blogs.query.repository";
 
@@ -40,13 +39,12 @@ export class PostsQueryRepository {
         let filter = {blogId: blogId}
 
         const sortFilter: SortMongoType = {[sortBy]: sortDirection} as SortMongoType
-        const posts = await postsCollection
+        const posts = await PostModel
             .find(filter).sort(sortFilter)
             .skip((pageNumber - 1) * pageSize)
             .limit(pageSize)
-            .toArray()
-
-        const totalCount = await postsCollection.countDocuments(filter)
+            .lean()
+        const totalCount = await PostModel.countDocuments(filter)
 
         return {
             pagesCount: Math.ceil(totalCount / query.pageSize),
@@ -70,14 +68,13 @@ export class PostsQueryRepository {
             filter = {$regex: searchNameTerm, $option: 'i'}
         }
         const sortFilter: SortMongoType = {[sortBy]: sortDirection} as SortMongoType
-        const posts = await postsCollection
+        const posts = await PostModel
             .find(filter)
             .sort(sortFilter)
             .skip((pageNumber - 1) * pageSize)
             .limit(+pageSize)
-            .toArray()
-
-        const totalCount = await blogsCollection.countDocuments(filter)
+            .lean()
+        const totalCount = await BlogModel.countDocuments(filter)
 
 
         return {
@@ -92,7 +89,7 @@ export class PostsQueryRepository {
     async findPost(id: string): Promise<PostDBType | null> {
 
         const postId = new ObjectId(id)
-        const post = await postsCollection.findOne({_id: postId})
+        const post = await PostModel.findById(postId)
         if (post) return mapToOutputPost(post)
         return null
 

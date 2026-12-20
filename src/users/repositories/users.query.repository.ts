@@ -1,7 +1,7 @@
 import {ObjectId, WithId} from "mongodb";
 import {UserAccountDBType} from "../types/user.types";
 import {PaginationQueriesUsersType} from "../../helpers/pagination-values";
-import {OutputUserType} from "../../input-output-types/user-types";
+import {OutputUserType, UserModel} from "../../input-output-types/user-types";
 import {usersCollection} from "../../db/mongo.db";
 import {injectable} from "inversify";
 import {SortMongoType} from "../../blogs/repositories/blogs.query.repository";
@@ -22,14 +22,13 @@ interface UserFilter {
 @injectable()
 export class UsersQueryRepository {
     async findUser(id: string): Promise<OutputUserType | null> {
-        const userId = new ObjectId(id)
-        const user = await usersCollection.findOne({_id: userId})
+        const user = await UserModel.findById(id)
         if (user) return mapToOutputUser(user)
         return null
     }
 
     async findUserByRecoveryCode(passwordRecovery: string) {
-        return await usersCollection.findOne({passwordRecovery})
+        return UserModel.findOne({passwordRecovery})
     }
 
     async getUsers(query: PaginationQueriesUsersType) {
@@ -57,12 +56,12 @@ export class UsersQueryRepository {
 
         const sortFilter: SortMongoType = {[sortBy]: sortDirection} as SortMongoType
 
-        const users = await usersCollection.find(filter)
+        const users = await UserModel.find(filter)
             .sort(sortFilter)
             .skip((pageNumber - 1) * pageSize)
             .limit(pageSize)
-            .toArray()
-        const totalCount = await usersCollection.countDocuments(filter)
+            .lean()
+        const totalCount = await UserModel.countDocuments(filter)
         return {
             pagesCount: Math.ceil(totalCount / query.pageSize),
             page: query.pageNumber,

@@ -1,10 +1,10 @@
-import {devicesCollection} from "../../db/mongo.db";
 import {injectable} from "inversify";
+import {DeviceModel} from "../types/deviceDBType";
 
 @injectable()
 export class QueryDevicesRepository  {
     async getDevices(userId: string) {
-        const result = await devicesCollection.find({userId}).toArray()
+        const result = await DeviceModel.find({userId}).lean()
         return result.map((res) => ({
             ip: res.ip,
             title: res.deviceName,

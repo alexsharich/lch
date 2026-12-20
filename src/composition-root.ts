@@ -1,3 +1,5 @@
+import {Container} from "inversify";
+import "reflect-metadata"
 import {UsersQueryRepository} from "./users/repositories/users.query.repository";
 import {UsersRepository} from "./users/repositories/users.repository";
 import {UsersService} from "./users/services/users.service";
@@ -15,7 +17,6 @@ import {AuthController} from "./auth/controllers/auth.controller";
 import {DevicesService} from "./devices/services/device.service";
 import {DevicesRepository} from "./devices/repositories/devices.repositories";
 import {QueryDevicesRepository} from "./devices/repositories/devices.query.repositories";
-import {Container} from "inversify";
 import {DeviceController} from "./devices/controllers/deviceController";
 import {PostsController} from "./posts/controllers/posts.controller";
 import {UsersController} from "./users/controllers/users.cotroller";

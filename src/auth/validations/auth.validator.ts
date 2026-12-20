@@ -1,9 +1,13 @@
 import {body} from "express-validator";
 import {inputCheckErrorsMiddleware} from "../../global-middleware/inputCheckErrorsMiddleware";
 import {emailValidator, loginValidator} from "../../users/validations/userValidator";
-import {usersRepository} from "../../users/repositories/users.repository";
 import {NextFunction, Request, Response} from "express";
 import {InputUserType} from "../../users/dto/users.input.type";
+import {container} from "../../composition-root";
+import {UsersRepository} from "../../users/repositories/users.repository";
+
+
+const usersRepository = container.get(UsersRepository)
 
 export const emailOrLoginValidator = body('loginOrEmail').trim().notEmpty().isString()
 export const passwordValidator = body('password').trim().notEmpty().isString()
@@ -47,6 +51,11 @@ export const meValidator = [
     userIdValidator,
 
     inputCheckErrorsMiddleware
+]
+export const emailValidation = [
+    emailValidator,
+
+    inputCheckErrorsMiddleware,
 ]
 export const emailCodeResendingValidator = [
     codeResendingValidator,

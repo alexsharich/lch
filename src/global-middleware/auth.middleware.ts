@@ -1,7 +1,9 @@
 import {NextFunction, Request, Response} from "express";
 import {HttpStatus} from "../core/types/http-statuses";
-import {jwtService} from "../application/jwtService";
+import {JwtService} from "../application/jwtService";
+import {container} from "../composition-root";
 
+const jwtService = container.get(JwtService)
 
 export const authMiddleware = async (req: Request, res: Response, next: NextFunction) => {
     const auth = req.headers['authorization'];

@@ -1,5 +1,5 @@
-import {Container} from "inversify";
 import "reflect-metadata"
+import {Container} from "inversify";
 import {UsersQueryRepository} from "./users/repositories/users.query.repository";
 import {UsersRepository} from "./users/repositories/users.repository";
 import {UsersService} from "./users/services/users.service";

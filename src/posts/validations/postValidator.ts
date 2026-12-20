@@ -1,10 +1,18 @@
 import {inputCheckErrorsMiddleware} from "../../global-middleware/inputCheckErrorsMiddleware";
 import {adminMiddleware} from "../../global-middleware/admin.middleware";
-import {postsRepository} from "../repositories/posts.repository";
 import {Request, Response, NextFunction} from "express";
 import {body, param} from "express-validator";
-import {blogsRepository} from "../../blogs/repositories/blogs.repository";
 import {HttpStatus} from "../../core/types/http-statuses";
+import {LikeStatus} from "../../input-output-types/comment-types";
+import {container} from "../../composition-root";
+import {BlogsRepository} from "../../blogs/repositories/blogs.repository";
+import {PostsRepository} from "../repositories/posts.repository";
+
+
+const blogsRepository = container.get(BlogsRepository)
+const postsRepository = container.get(PostsRepository)
+
+const validStatuses: LikeStatus[] = ['None', 'Like', 'Dislike'] as const;
 
 export const titleValidator = body('title').isString().withMessage('not string')
     .trim().isLength({min: 1, max: 30}).withMessage('more then 30 or 0')
@@ -46,6 +54,7 @@ export const findPostValidator = async (req: Request<{ id: string }>, res: Respo
     next()
 }
 
+export const likeStatusValidator = body('likeStatus').isIn(validStatuses).isString().withMessage('incorrect status')
 export const postValidator = [
     adminMiddleware,
 
@@ -54,6 +63,10 @@ export const postValidator = [
     contentValidator,
     blogIdValidator,
 
+    inputCheckErrorsMiddleware
+]
+export const checklikeValidator = [
+    likeStatusValidator,
     inputCheckErrorsMiddleware
 ]
 export const postForBlogValidator = [

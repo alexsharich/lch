@@ -1,16 +1,21 @@
-import {commentsCollection} from "../../db/collections";
-import {ObjectId, WithId} from "mongodb";
+import {ObjectId} from "mongodb";
 import {PaginationQueriesCommentType} from "../../helpers/pagination-values";
-import {CommentDBType} from "../types/comments.type";
 import {SortMongoType} from "../../blogs/repositories/blogs.query.repository";
+import {CommentDocument, CommentModel, LikeStatus, OutputCommentType} from "../../input-output-types/comment-types";
+import {LikeModel} from "../../input-output-types/like-comment-type";
 
-export const mapToOutputComment = (comment: WithId<CommentDBType>): any => {
+export const mapToOutputComment = (comment: CommentDocument, myStatus: LikeStatus = 'None'): OutputCommentType => {
     return {
         id: comment._id.toString(),
         content: comment.content,
         commentatorInfo: {
             userId: comment.commentatorInfo.userId,
             userLogin: comment.commentatorInfo.userLogin,
+        },
+        likesInfo: {
+            likesCount: comment.likeInfo.likeCount,
+            dislikesCount: comment.likeInfo.dislikeCount,
+            myStatus: myStatus || "None"
         },
         createdAt: comment.createdAt
     }
@@ -19,19 +24,20 @@ export const mapToOutputComment = (comment: WithId<CommentDBType>): any => {
 
 
 export class CommentsQueryRepository {
-    async findComment(id: string) {
+    async findComment(id: string,userId: string) {
 
         try {
             const commentId = new ObjectId(id)
-            const comment = await commentsCollection.findOne({_id: commentId})
-            if (comment) return mapToOutputComment(comment)
+            const comment = await CommentModel.findOne({_id: commentId}).exec()
+            const myStatus = await LikeModel.findOne({commentId,userId}).exec()
+            if (comment) return mapToOutputComment(comment, myStatus?.myStatus)
             return null
         } catch (e) {
             return null
         }
     }
 
-    async getComments(query: PaginationQueriesCommentType, postId: string) {
+    async getComments(query: PaginationQueriesCommentType, postId: string,userId?: string) {
         try {
             const pageNumber = +query.pageNumber
             const pageSize = +query.pageSize
@@ -40,20 +46,25 @@ export class CommentsQueryRepository {
             let filter = {postId}
 
             const sortFilter: SortMongoType = {[sortBy]: sortDirection} as SortMongoType
-            const comments = await commentsCollection
+            const comments = await CommentModel
                 .find(filter)
                 .sort(sortFilter)
                 .skip((pageNumber - 1) * pageSize)
                 .limit(pageSize)
-                .toArray()
+                .exec()
 
-            const totalCount = await commentsCollection.countDocuments(filter)
+            const totalCount = await CommentModel.countDocuments(filter).exec()
+            const myLikes = await LikeModel.find({userId: userId}).exec()
             return {
                 pagesCount: Math.ceil(totalCount / query.pageSize),
                 page: query.pageNumber,
                 pageSize: query.pageSize,
                 totalCount: totalCount,
-                items: comments.map(comment => mapToOutputComment(comment))
+                items: comments.map(comment => {
+                    const likeStatus = myLikes?.find((like:any) => like.commentId.toString() === comment._id.toString())
+
+                    return mapToOutputComment(comment, likeStatus?.myStatus)
+                })
             }
         } catch (e) {
 

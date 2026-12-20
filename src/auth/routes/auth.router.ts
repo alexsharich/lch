@@ -3,7 +3,7 @@ import {AUTH_ROUTES} from "../constants/auth.paths";
 import {authMiddleware} from "../../global-middleware/auth.middleware";
 import {
     authValidator,
-    emailCodeResendingValidator,
+    emailCodeResendingValidator, emailValidation,
     isCreatedUserValidator,
     meValidator, newPasswordValidator,
     registrationValidator
@@ -17,15 +17,16 @@ import {AuthController} from "../controllers/auth.controller";
 
 
 const authController = container.get(AuthController)
+
 export const authRouter = Router({});
 authRouter
-    .post(AUTH_ROUTES.LOGIN, ...authValidator, authController.login.bind(authController))
+    .post(AUTH_ROUTES.LOGIN, ...registrationValidator, apiRequestMiddleware, authController.login.bind(authController))
     .post(AUTH_ROUTES.LOGOUT, authRefreshMiddleware, authController.logout.bind(authController))
     .post(AUTH_ROUTES.REFRESH_TOKEN, authRefreshMiddleware, authController.refreshToken.bind(authController))
-    .post(AUTH_ROUTES.REGISTRATION_CONFIRMATION, emailCodeResendingValidator, authController.registrationConfirmation.bind(authController))
-    .post(AUTH_ROUTES.REGISTRATION, registrationValidator, isCreatedUserValidator, authController.registration.bind(authController))
-    .post(AUTH_ROUTES.REGISTRATION_EMAIL_RESENDING, emailValidator, authController.resendRegistrationCode.bind(authController))
-    .get(AUTH_ROUTES.ME, ...meValidator, authMiddleware, authController.me)
+    .post(AUTH_ROUTES.REGISTRATION_CONFIRMATION, ...emailCodeResendingValidator, apiRequestMiddleware, authController.registrationConfirmation.bind(authController))
+    .post(AUTH_ROUTES.REGISTRATION, ...registrationValidator, apiRequestMiddleware, isCreatedUserValidator, authController.registration.bind(authController))
+    .post(AUTH_ROUTES.REGISTRATION_EMAIL_RESENDING, apiRequestMiddleware, ...emailValidation, authController.resendRegistrationCode.bind(authController))
+    .get(AUTH_ROUTES.ME, authMiddleware, authController.me)
 
 
 authRouter.post('/password-recovery', emailValidator, inputCheckErrorsMiddleware, apiRequestMiddleware, authController.passwordRecovery.bind(authController))

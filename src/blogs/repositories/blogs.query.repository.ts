@@ -57,7 +57,7 @@ export class BlogsQueryRepository {
 
     async findBlog(id: string): Promise<BlogDBType | null> {
         const blogId = new ObjectId(id)
-        const blog = await blogsCollection.findOne({_id: blogId})
+        const blog = await BlogModel.findOne({_id: blogId})
         if (blog) return mapToOutputBlog(blog)
         return null
     }

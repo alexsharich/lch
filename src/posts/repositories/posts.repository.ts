@@ -1,7 +1,7 @@
 import {PostType} from "../types/post.types";
 import {ObjectId} from "mongodb";
 import {injectable} from "inversify";
-import {PostModel} from "../../input-output-types/post-types";
+import {PostDocument, PostModel} from "../../input-output-types/post-types";
 
 @injectable()
 export class PostsRepository {
@@ -34,5 +34,9 @@ export class PostsRepository {
         await post.save()
 
         await PostModel.findById(postId).exec()
+    }
+    async save(post:PostDocument){
+        await post.save()
+        return post._id.toString()
     }
 }

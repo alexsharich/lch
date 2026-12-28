@@ -5,10 +5,12 @@ import {InputPostForBlogType} from "../../input-output-types/post-types";
 import {PostType} from "../../posts/types/post.types";
 import {PostsRepository} from "../../posts/repositories/posts.repository";
 import {injectable, inject} from "inversify";
+import {BlogsQueryRepository} from "../repositories/blogs.query.repository";
 
 @injectable()
 export class BlogsService {
     constructor(@inject(BlogsRepository) private blogsRepository: BlogsRepository,
+                @inject(BlogsQueryRepository) private blogsQueryRepository: BlogsQueryRepository,
                 @inject(PostsRepository) private postsRepository: PostsRepository,
     ) {
 
@@ -40,7 +42,7 @@ export class BlogsService {
         blogId: string,
         body: InputPostForBlogType
     }): Promise<string | null> {
-        const blogExist = await this.blogsRepository.findBlog(blogId)
+        const blogExist = await this.blogsQueryRepository.findBlog(blogId)
         if (!blogExist) {
             return null
         }

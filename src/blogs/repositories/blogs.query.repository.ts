@@ -1,9 +1,9 @@
 import {blogsCollection} from "../../db/mongo.db";
 import {PaginationQueriesType} from "../../helpers/pagination-values";
-import {injectable} from "inversify";
 import {ObjectId, WithId} from "mongodb";
 import {BlogDBType} from "../types/blog.types";
-import {OutputBlogType} from "../../input-output-types/blog-types";
+import {BlogModel, OutputBlogType} from "../../input-output-types/blog-types";
+import {injectable} from "inversify";
 
 export const mapToOutputBlog = (blog: WithId<BlogDBType>): OutputBlogType => {
     return {
@@ -36,12 +36,12 @@ export class BlogsQueryRepository {
 
             const sortFilter: SortMongoType = {[sortBy]: sortDirection} as SortMongoType
 
-            const blogs = await blogsCollection.find(filter)
+            const blogs = await BlogModel.find(filter)
                 .sort(sortFilter)
                 .skip((pageNumber - 1) * pageSize)
                 .limit(pageSize)
-                .toArray()
-            const totalCount = await blogsCollection.countDocuments(filter)
+                .lean()
+            const totalCount = await BlogModel.countDocuments(filter)
             return {
                 pagesCount: Math.ceil(totalCount / query.pageSize),
                 page: query.pageNumber,
@@ -57,7 +57,7 @@ export class BlogsQueryRepository {
 
     async findBlog(id: string): Promise<BlogDBType | null> {
         const blogId = new ObjectId(id)
-        const blog = await blogsCollection.findOne({_id: blogId})
+        const blog = await BlogModel.findOne({_id: blogId})
         if (blog) return mapToOutputBlog(blog)
         return null
     }

@@ -1,9 +1,13 @@
 import {body} from 'express-validator'
-import {blogsRepository} from "../repositories/blogs.repository";
 import {Response, Request, NextFunction} from "express";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {adminMiddleware} from "../../global-middleware/admin.middleware";
 import {inputCheckErrorsMiddleware} from "../../global-middleware/inputCheckErrorsMiddleware";
+import {container} from "../../composition-root";
+import {BlogsRepository} from "../repositories/blogs.repository";
+
+
+const blogsRepository = container.get(BlogsRepository)
 
 export const descriptionValidator = body('description').isString().withMessage('not string').trim().isLength({
     min: 1,

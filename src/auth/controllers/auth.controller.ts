@@ -1,15 +1,16 @@
+import "reflect-metadata";
+import {injectable,inject} from "inversify";
 import {Request, Response} from "express";
 import {AuthService} from "../services/auth.service";
 import {HttpStatus} from "../../core/types/http-statuses";
 import {ObjectId} from "mongodb";
 import {UAParser} from "ua-parser-js";
 import {daysToMs} from "../../managers/daysToMs";
-import {injectable} from "inversify";
-import "reflect-metadata"
 import {JwtService} from "../../application/jwtService";
 import {DevicesService} from "../../devices/services/device.service";
 import {UsersQueryRepository} from "../../users/repositories/users.query.repository";
 import {UsersRepository} from "../../users/repositories/users.repository";
+
 
 
 export type InputLoginType = {

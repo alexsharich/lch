@@ -1,14 +1,12 @@
-import {BlogType} from "../types/blog.types";
-import {ObjectId} from "mongodb";
-import {blogsCollection} from "../../db/mongo.db";
 import {injectable} from "inversify";
+import {BlogType} from "../types/blog.types";
+import {BlogModel} from "../../input-output-types/blog-types";
 
 @injectable()
 export class BlogsRepository {
     async deleteBlog(id: string): Promise<boolean> {
         try {
-            const blogId = new ObjectId(id)
-            const result = await blogsCollection.deleteOne({_id: blogId})
+            const result = await BlogModel.deleteOne({_id: id})
             if (result.deletedCount === 1) return true
             return false
         } catch (e) {
@@ -18,9 +16,9 @@ export class BlogsRepository {
 
     async createBlog(newBlog: BlogType): Promise<string | null> {
         try {
-            const createdBlog = await blogsCollection.insertOne(newBlog)
-            console.log('CREATE', createdBlog)
-            return createdBlog.insertedId.toHexString()
+            const createdBlog = await BlogModel.insertOne(newBlog)
+            await createdBlog.save()
+            return createdBlog._id.toHexString()
         } catch (e) {
             console.log('Create blog error : ', e)
             return null
@@ -29,18 +27,17 @@ export class BlogsRepository {
 
     async updateBlog({params, body}: any) {
         try {
-            const blogId = new ObjectId(params)
+            const blog = await BlogModel.findById(params)
+            if (!blog) {
+                return null
+            }
+            blog.name = body.name
+            blog.description = body.description
+            blog.websiteUrl = body.websiteUrl
 
-            const result = await blogsCollection.updateOne({_id: blogId}, {
-                $set: {
-                    name: body.name,
-                    description: body.description,
-                    websiteUrl: body.websiteUrl
-                }
-            })
+            await blog.save()
+            return true
 
-            if (result.matchedCount === 1) return true
-            return null
 
         } catch (e) {
             return null
